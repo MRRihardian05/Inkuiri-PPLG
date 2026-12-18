@@ -1,0 +1,1322 @@
+
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revisi</title>
+    <style>
+        :root {
+            --bg-main: #05070f;
+            --bg-surface: #0d1224;
+            --bg-card: rgba(255, 255, 255, 0.05);
+            --bg-soft: rgba(255, 255, 255, 0.04);
+            --ink-dark: #e8ecff;
+            --ink-muted: #8b93b8;
+            --accent: #7c5cff;
+            --accent-deep: #4c35d6;
+            --accent-violet: #b265ff;
+            --accent-warm: #fbbf24;
+            --accent-coral: #ff4d7d;
+            --accent-cyan: #22d3ee;
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", system-ui, -apple-system, Arial, Helvetica, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--ink-dark);
+            overflow-x: hidden;
+            transition: background-color 0.35s var(--ease-smooth);
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: -20%;
+            z-index: -2;
+            background:
+                radial-gradient(40% 40% at 20% 25%, rgba(124, 92, 255, 0.35), transparent 70%),
+                radial-gradient(35% 35% at 80% 20%, rgba(34, 211, 238, 0.22), transparent 70%),
+                radial-gradient(45% 45% at 70% 85%, rgba(255, 77, 125, 0.22), transparent 70%),
+                radial-gradient(30% 30% at 15% 80%, rgba(251, 191, 36, 0.14), transparent 70%);
+            animation: aurora 22s ease-in-out infinite alternate;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 46px 46px;
+            mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
+            -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
+        }
+
+        @keyframes aurora {
+            0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+            50% { transform: translate3d(3%, -4%, 0) rotate(6deg) scale(1.1); }
+            100% { transform: translate3d(-4%, 3%, 0) rotate(-5deg) scale(1.05); }
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #070a16;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--accent), var(--accent-coral));
+            border-radius: 999px;
+        }
+
+        /* Bagian Header */
+
+        header {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(30, 27, 75, 0.85) 100%);
+            color: white;
+            text-align: center;
+            padding: 42px 20px 34px;
+            border-top: 24px solid var(--accent);
+            border-bottom: 3px solid transparent;
+            border-image: linear-gradient(90deg, var(--accent-cyan), var(--accent-violet), var(--accent-coral), var(--accent-warm)) 1;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.09) 50%, transparent 70%);
+            transform: translateX(-100%);
+            animation: sheen 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes sheen {
+            0%, 55% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        header h1 {
+            font-size: 30px;
+            margin: 5px;
+            letter-spacing: 0.6px;
+            background: linear-gradient(90deg, #ffffff, #c4b5fd, #67e8f9, #fda4af, #ffffff);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            animation: flow 7s linear infinite;
+        }
+
+        @keyframes flow {
+            to { background-position: 300% 0; }
+        }
+
+        header p {
+            color: #c7d2fe;
+            font-size: 13px;
+            margin: 6px 0 0;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Bagian Navigasi */
+        nav {
+            background-color: rgba(5, 7, 15, 0.72);
+            backdrop-filter: blur(16px) saturate(160%);
+            -webkit-backdrop-filter: blur(16px) saturate(160%);
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            padding: 12px 16px;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            border-bottom: 1px solid var(--glass-border);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        nav a {
+            position: relative;
+            overflow: hidden;
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 13px;
+            padding: 8px 18px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--glass-border);
+            transition: transform 0.25s var(--ease-smooth), background-color 0.25s var(--ease-smooth), color 0.25s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth);
+        }
+
+        nav a:hover,
+        nav a.active {
+            background-color: var(--accent-warm);
+            color: #0f172a;
+            transform: translateY(-2px);
+            box-shadow: 0 0 22px rgba(251, 191, 36, 0.55);
+        }
+
+        /* Bagian Footer euy */
+
+        footer {
+            background: linear-gradient(135deg, rgba(9, 13, 26, 0.9) 0%, rgba(30, 27, 75, 0.9) 100%);
+            text-align: justify;
+            padding: 24px;
+            margin-top: 32px;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            border-top: 4px solid var(--accent-violet);
+            box-shadow: 0 -10px 40px rgba(124, 92, 255, 0.2);
+        }
+
+        footer p {
+            font-family: inherit;
+            color: #f8fafc;
+            font-size: 15px;
+            margin: 0;
+        }
+
+        /* Judul Upload */
+        body > h1 {
+            text-align: center;
+            color: var(--ink-dark);
+            font-size: 22px;
+            margin-top: 28px;
+            text-shadow: 0 0 24px rgba(124, 92, 255, 0.7);
+        }
+
+        hr {
+            border: none;
+            height: 3px;
+            width: 80%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, transparent, var(--accent-cyan), var(--accent-violet), var(--accent-coral), transparent);
+            box-shadow: 0 0 14px rgba(124, 92, 255, 0.6);
+        }
+
+        /*  Bagian Form */
+
+        /* Tombol Misterius */
+        .btn-link {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-violet) 50%, var(--accent-coral) 100%);
+            background-size: 200% 200%;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 12px;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.25s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth), filter 0.25s var(--ease-smooth), background-position 0.5s var(--ease-smooth);
+        }
+
+        .btn-link:hover {
+            transform: translateY(-3px) scale(1.03);
+            background-position: 100% 100%;
+            box-shadow: 0 10px 26px rgba(178, 101, 255, 0.5);
+            filter: brightness(1.1);
+        }
+
+        .btn-link:active {
+            transform: scale(0.97);
+        }
+
+        /* Daftar */
+        .daftar {
+            max-width: 600px;
+            margin: 18px auto;
+            padding: 10px;
+        }
+
+        .daftar h2 {
+            color: var(--ink-dark);
+            font-size: 18px;
+            border-bottom: 3px solid var(--accent-violet);
+            padding-bottom: 8px;
+        }
+
+        /* ya ya ya saya setuju */
+        .karya {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* bagian mapel */
+        .mapel {
+            position: relative;
+            overflow: hidden;
+            background-color: var(--bg-card);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            padding: 16px 18px;
+            border: 1px solid var(--glass-border);
+            border-left: 5px solid #64748b;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            transition: transform 0.28s var(--ease-smooth), border-left-color 0.28s var(--ease-smooth), box-shadow 0.28s var(--ease-smooth), opacity 0.4s var(--ease-smooth);
+        }
+
+        .mapel:hover {
+            transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateX(6px);
+            border-left-color: var(--accent-cyan);
+            box-shadow: 0 18px 40px rgba(34, 211, 238, 0.18);
+        }
+
+        .mapel.hide {
+            display: none;
+        }
+
+        /* badge mapel */
+        .badgepipas,
+        .sejarah,
+        .MTK {
+            display: inline-block;
+            padding: 4px 11px;
+            font-size: 10px;
+            font-weight: bold;
+            border-radius: 999px;
+            letter-spacing: 0.5px;
+        }
+
+        .badgepipas {
+            background-color: rgba(124, 92, 255, 0.2);
+            color: #c4b5fd;
+            box-shadow: 0 0 14px rgba(124, 92, 255, 0.35);
+        }
+
+        .sejarah {
+            background-color: rgba(251, 191, 36, 0.18);
+            color: #fcd34d;
+            box-shadow: 0 0 14px rgba(251, 191, 36, 0.3);
+        }
+
+        .MTK {
+            background-color: rgba(255, 77, 125, 0.18);
+            color: #fda4af;
+            box-shadow: 0 0 14px rgba(255, 77, 125, 0.3);
+        }
+
+        /* bagian informasi di karya */
+        .awalan {
+            font-size: 14px;
+            color: var(--ink-dark);
+            margin: 8px 0;
+        }
+
+        .nama {
+            font-size: 11px;
+            color: var(--ink-muted);
+        }
+
+        .nama strong {
+            color: var(--accent-cyan);
+        }
+
+        .deskripsi {
+            font-size: 12px;
+            line-height: 1.6;
+            color: #a5b0d6;
+        }
+
+        /* --- TAMBAHAN CSS TABEL LAPORAN HASIL SAMPAH --- */
+        .table-card {
+            position: relative;
+            max-width: 800px;
+            margin: 22px auto;
+            padding: 24px;
+            background-color: var(--bg-card);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            border-top: 5px solid var(--accent-coral);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth), opacity 0.4s var(--ease-smooth);
+        }
+
+        .table-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 44px rgba(255, 77, 125, 0.2);
+        }
+
+        .table-card table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid var(--glass-border);
+            font-size: 13px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .table-card th {
+            background: linear-gradient(135deg, #1e1b4b 0%, #4c35d6 100%);
+            color: white;
+            font-weight: bold;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .table-card td {
+            padding: 10px 12px;
+            border: 1px solid var(--glass-border);
+            text-align: center;
+            color: #d6dcff;
+            cursor: pointer;
+            transition: background-color 0.2s var(--ease-smooth), color 0.2s var(--ease-smooth);
+        }
+
+        .table-card tr:nth-child(even) {
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .table-card tr:hover td {
+            background-color: rgba(124, 92, 255, 0.22);
+            color: #ffffff;
+        }
+
+        .table-card tr.picked td {
+            background-color: rgba(34, 211, 238, 0.22);
+            color: #ffffff;
+            font-weight: bold;
+        }
+
+        .didyblud {
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            color: #fde68a;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 7px 16px;
+            border: 1px solid rgba(253, 230, 138, 0.5);
+            border-radius: 999px;
+            display: inline-block;
+            transition: background-color 0.25s var(--ease-smooth), color 0.25s var(--ease-smooth), transform 0.25s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth);
+        }
+
+        .didyblud:hover {
+            background-color: var(--accent-warm);
+            color: #0f172a;
+            transform: translateY(-2px);
+            box-shadow: 0 0 22px rgba(251, 191, 36, 0.55);
+        }
+
+        /* --- JUDUL MAPEL & SECTION MAPEL --- */
+        .judulmapel {
+            margin: 0 0 14px;
+            font-size: 19px;
+            color: var(--ink-dark);
+            display: inline-block;
+            padding-bottom: 6px;
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .kjokken,
+        .pipas-card {
+            position: relative;
+            max-width: 800px;
+            margin: 22px auto;
+            padding: 24px;
+            background: var(--bg-card);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 22px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth), border-color 0.3s var(--ease-smooth), opacity 0.4s var(--ease-smooth);
+        }
+
+        .kjokken {
+            border-top: 5px solid var(--accent-warm);
+        }
+
+        .kjokken .judulmapel {
+            border-bottom-color: var(--accent-warm);
+        }
+
+        .pipas-card {
+            border-top: 5px solid var(--accent-violet);
+        }
+
+        .pipas-card .judulmapel {
+            border-bottom-color: var(--accent-violet);
+        }
+
+        .kjokken:hover,
+        .pipas-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(124, 92, 255, 0.55);
+            box-shadow: 0 22px 46px rgba(124, 92, 255, 0.22);
+        }
+
+        .kjokken figure {
+            margin: 12px 0 0;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 14px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .kjokken img {
+            width: 100%;
+            max-height: 340px;
+            object-fit: cover;
+            border-radius: 12px;
+            display: block;
+            cursor: zoom-in;
+            transition: transform 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth);
+        }
+
+        .kjokken img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 14px 30px rgba(251, 191, 36, 0.25);
+        }
+
+        .kjokken p,
+        .pipas-card > p {
+            font-size: 13px;
+            line-height: 1.7;
+            color: #c3cbee;
+            margin-top: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px 14px;
+            border-radius: 12px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .kjokken p {
+            border-left-color: var(--accent-warm);
+        }
+
+        .pipas-card figure {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+            margin: 16px 0 0;
+            align-items: stretch;
+        }
+
+        .pipas-item {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+            transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth), border-color 0.3s var(--ease-smooth), opacity 0.4s var(--ease-smooth);
+        }
+
+        .pipas-item:hover {
+            transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 18px 34px rgba(34, 211, 238, 0.22);
+        }
+
+        .pipas-item img {
+            width: 100%;
+            height: 165px;
+            object-fit: cover;
+            display: block;
+            cursor: zoom-in;
+            transition: transform 0.35s var(--ease-smooth);
+        }
+
+        .pipas-item:hover img {
+            transform: scale(1.07);
+        }
+
+        .pipas-item figcaption {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 10px;
+            margin: 0;
+            background: rgba(124, 92, 255, 0.1);
+            border-top: 1px solid var(--glass-border);
+            font-size: 12px;
+            color: var(--ink-dark);
+            text-align: center;
+            font-weight: bold;
+        }
+
+        figcaption {
+            font-size: 12px;
+            color: var(--ink-dark);
+            margin-top: 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* --- BAGIAN KREDIT (.kredit / #credits) --- */
+        .kredit {
+            position: relative;
+            max-width: 800px;
+            margin: 24px auto;
+            padding: 26px 24px;
+            background: linear-gradient(155deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 27, 75, 0.9) 60%, rgba(49, 16, 66, 0.9) 100%);
+            color: #f8fafc;
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+            border-top: 5px solid var(--accent-coral);
+            transition: opacity 0.4s var(--ease-smooth);
+        }
+
+        .kredit .judulmapel {
+            color: #ffffff;
+            border-bottom-color: var(--accent-coral);
+        }
+
+        .kredit > p {
+            color: #cbd5e1;
+            font-size: 13px;
+            margin: 4px 0 18px;
+        }
+
+        .kredit {
+            display: block;
+        }
+
+        .kredit figure {
+            position: relative;
+            display: inline-block;
+            vertical-align: top;
+            width: calc(33.333% - 12px);
+            margin: 0 4px 12px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 18px;
+            padding: 12px;
+            text-align: center;
+            transition: transform 0.32s var(--ease-smooth), background-color 0.32s var(--ease-smooth), border-color 0.32s var(--ease-smooth), box-shadow 0.32s var(--ease-smooth), opacity 0.4s var(--ease-smooth);
+        }
+
+        .kredit figure:hover {
+            transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-8px);
+            background: rgba(255, 255, 255, 0.14);
+            border-color: var(--accent-warm);
+            box-shadow: 0 18px 34px rgba(251, 191, 36, 0.25);
+        }
+
+        .kredit figure figcaption {
+            color: #f8fafc;
+            font-size: 13px;
+            margin: 0 0 10px;
+            letter-spacing: 0.2px;
+        }
+
+        .kredit figure img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            object-position: center top;
+            border-radius: 14px;
+            display: block;
+            cursor: zoom-in;
+            transition: transform 0.35s var(--ease-smooth);
+        }
+
+        .kredit figure:hover img {
+            transform: scale(1.05);
+        }
+
+        .glow::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            opacity: 0;
+            background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(124, 92, 255, 0.22), transparent 45%);
+            transition: opacity 0.3s var(--ease-smooth);
+            z-index: 1;
+        }
+
+        .glow:hover::before {
+            opacity: 1;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(46px) scale(0.97);
+        }
+
+        .reveal.in {
+            opacity: 1;
+            transform: none;
+            transition: opacity 0.8s var(--ease-smooth), transform 0.8s var(--ease-smooth);
+        }
+
+        .scroll-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            width: 100%;
+            z-index: 100;
+            transform-origin: left;
+            transform: scaleX(0);
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-violet), var(--accent-coral), var(--accent-warm));
+            box-shadow: 0 0 14px rgba(124, 92, 255, 0.8);
+        }
+
+        .cursor-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 420px;
+            height: 420px;
+            margin: -210px 0 0 -210px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(circle, rgba(124, 92, 255, 0.2), transparent 65%);
+            transition: opacity 0.3s;
+            will-change: transform;
+        }
+
+        .bg-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .to-top {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 1px solid var(--glass-border);
+            background: linear-gradient(135deg, var(--accent), var(--accent-coral));
+            color: #ffffff;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 50;
+            opacity: 0;
+            transform: translateY(20px) scale(0.8);
+            pointer-events: none;
+            box-shadow: 0 10px 26px rgba(124, 92, 255, 0.5);
+            transition: opacity 0.3s var(--ease-smooth), transform 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth);
+        }
+
+        .to-top.show {
+            opacity: 1;
+            transform: none;
+            pointer-events: auto;
+        }
+
+        .to-top:hover {
+            transform: translateY(-4px) scale(1.08);
+            box-shadow: 0 14px 32px rgba(255, 77, 125, 0.55);
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 6px 0 16px;
+        }
+
+        .chip {
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--ink-dark);
+            font-size: 12px;
+            font-weight: bold;
+            padding: 7px 16px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: transform 0.25s var(--ease-smooth), background 0.25s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth);
+        }
+
+        .chip:hover {
+            transform: translateY(-2px);
+            background: rgba(124, 92, 255, 0.3);
+        }
+
+        .chip.on {
+            background: linear-gradient(135deg, var(--accent), var(--accent-coral));
+            box-shadow: 0 0 20px rgba(124, 92, 255, 0.55);
+            color: #ffffff;
+        }
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: rgba(3, 5, 12, 0.88);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s var(--ease-smooth);
+        }
+
+        .lightbox.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox img {
+            max-width: 92vw;
+            max-height: 86vh;
+            border-radius: 18px;
+            box-shadow: 0 0 80px rgba(124, 92, 255, 0.45);
+            transform: scale(0.85);
+            transition: transform 0.4s var(--ease-smooth);
+        }
+
+        .lightbox.open img {
+            transform: scale(1);
+        }
+
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: scale(0);
+            animation: ripple 0.65s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes ripple {
+            to {
+                transform: scale(1);
+                opacity: 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        /* buat di hp */
+        @media (max-width: 600px) {
+            .daftar {
+                padding: 10px;
+            }
+
+            header h1 {
+                font-size: 21px;
+            }
+
+            .table-card,
+            .kjokken,
+            .pipas-card,
+            .kredit {
+                padding: 16px;
+                margin: 14px 10px;
+                overflow-x: auto;
+            }
+
+            .kredit figure {
+                width: 100%;
+                margin: 0 0 12px;
+            }
+
+            .cursor-glow {
+                display: none;
+            }
+
+            .profil {
+                object-fit: cover;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="home">
+    <h1>Web Inkuiri PPLG</h1>
+    <p>By Kelompok 1</p>
+</header>
+<nav>
+    <a href="#credits">Credits</a>
+    <a href="#karya">Hasil Belajar</a>
+</nav>
+<br>
+
+<div class="daftar">
+
+     <div class="karya" id="karya">
+ <!-- Bagian PIPAS yee -->
+  <div class="mapel">
+
+  <span class="badgepipas">PIPAS</span>
+  <p class="awalan"><b>Analisis Dampak Sampah Plastik Terhadap Lingkungan</b></p>
+  <p class="nama">Oleh :<strong>Ahmad Rian</strong> | PPLG X-2</p>
+  <p class="deskripsi">
+    Pengelolaan sampah daur ulang dapat mengurangi limbah di TPS sebesar 30%. Sampah anorganik seperti botol bekas diolah menjadi kerajinan...
+  </p>
+
+     </div>
+
+<!-- Bagian Sejarah nihh -->
+
+<div class="mapel">
+
+<span class="sejarah">Sejarah</span>
+<p class="awalan"><b>Sejarah Penanganan Sampah dari masa ke masa di Indonesia</b></p>
+ <p class="nama">Oleh :<strong>Siti Rahma</strong> | PPLG X-4</p>
+ <p class="deskripsi">
+  Studi mengenai bagaimana masyarakat zaman dahulu memanfaatkan sampah organik sebagai pupuk alami sebelum maraknya penggunaan kantong plastik...
+  </p>
+
+</div>
+
+<!-- Bagian emteka nih misterrr -->
+
+<div class="mapel">
+
+<span class="MTK">MTK</span>
+<p class="awalan"><b>Pembuatan Table Data Sampah</b></p>
+ <p class="nama">Oleh :<strong>Budi Santoso</strong> | PPLG X-3</p>
+ <p class="deskripsi">
+  Membuat dan mengisi tabel berisi data-data laporan sampah dari minggu ke minggu.
+  </p>
+  <a href="#sampah" id="emteka" class="btn-link">Hasil Pelajaran MTK</a>
+
+</div>
+
+    </div>
+</div>
+
+
+
+
+    <header id="sampah">
+        <h1>Laporan Sampah PPLG X-3</h1>
+        <br>
+        <a href="#emteka" class="didyblud">Go Back</a>
+    </header>
+
+    <section class="table-card">
+        <br>
+        <h3 class="judulmapel">Matematika</h3>
+    <table>
+        <tr>
+            <th>MEB</th>
+            <th>Sampah Organik</th>
+            <th>Sampah Anorganik</th>
+            <th>Sampah Residu</th>
+        </tr>
+
+        <tr>
+            <td>MEB 3</td>
+            <td>63.4 KG</td>
+            <td>11.4 kg</td>
+            <td>35.3 kg</td>
+        </tr>
+
+        <tr>
+            <td>MEB 4</td>
+            <td>34 KG</td>
+            <td>8.8 kg</td>
+            <td>34.9 kg</td>
+        </tr>
+
+        <tr>
+            <td>MEB 5</td>
+            <td>50.3 KG</td>
+            <td>10 kg</td>
+            <td>50 kg</td>
+        </tr>
+
+        <tr>
+            <td>MEB 6</td>
+            <td>23.6 KG</td>
+            <td>16 kg</td>
+            <td>39.2 kg</td>
+        </tr>
+
+        <tr>
+            <td>MEB 7</td>
+            <td>45.7 KG</td>
+            <td>9.7 kg</td>
+            <td>42.8 kg</td>
+        </tr>
+
+        <tr>
+            <td>MEB 8</td>
+            <td>41.2 KG</td>
+            <td>10.7 kg</td>
+            <td>41.7 kg</td>
+        </tr>
+
+        <tr>
+            <td>MEB 9</td>
+            <td>33.7 KG</td>
+            <td>18.9 kg</td>
+            <td>44.1 kg</td>
+        </tr>
+
+    </table>
+</section>
+
+<section class="kjokken" id="kjokkenmodinger">
+    <figure>
+       <h3 class="judulmapel">Sejarah</h3>
+       <img src="images/kjokkenmodinger.jpg">
+       <figcaption>Contoh Gambar Kjokkenmodinger</figcaption>
+       <p>
+        Ini adalah Kjokkenmodinger,
+        Kjokkenmodinger adalah istilah arkeologi untuk tumpukan sisa makanan
+        prasejarah yang sebagian besar berupa cangkang kerang dan siput.
+        Apa hubungannya dengan laporan sampah? Kjokkenmodinger ada hubungan nya dengan
+        laporan sampah adalah karena Kjokkenmodinger adalah bukti bahwa
+        adanya sampah di jaman dahulu berupa bekas dari cangkang siput dan kerang.
+        </p>
+    </figure>
+</section>
+
+<section class="pipas-card" id="piipas">
+    <h3 class="judulmapel">PIPAS</h3>
+    <p>
+        PIPAS adalah salah satu mata pelajaran yang mengelola laporan sampah ini,
+        dengan adanya PIPAS, di SMK Wikrama kita bisa mendapatkan materi tentang cara
+        mengelola sampah dengan baik, seperti jenis-jenis sampah, cara pengolahan, dan manfaat yang
+        bisa kita dapatkan dari sampah sisa seperti Minyak Jelantah menjadi Biodiesel dan Sampah Organik
+        yang bisa kita ubah jadi Eco-enzym dan sampah plastik, kemasan, dll. jadi Eco-brick.
+    </p>
+    <figure>
+        <div class="pipas-item">
+            <img src="images/biodiesel.png">
+            <figcaption>Ini adalah contoh dari Biodiesel</figcaption>
+        </div>
+        <div class="pipas-item">
+            <img src="images/ecoenzym.jpg">
+            <figcaption>Ini adalah contoh dari Eco-enzym</figcaption>
+        </div>
+        <div class="pipas-item">
+            <img src="images/ecobrick.jpg">
+            <figcaption>Ini adalah contoh dari Eco-brick</figcaption>
+        </div>
+    </figure>
+</section>
+
+
+<section id="credits" class="kredit">
+   <h3 class="judulmapel">Credits</h3>
+<p><b>Meet the team :</b></p>
+
+    <figure>
+        <figcaption>Ahmad Farhan</figcaption>
+        <img src="images/farhan.jpg" class="profil">
+    </figure>
+
+
+    <figure>
+        <figcaption>Arafa Malique Rihardian</figcaption>
+        <img src="images/me.jpeg" class="profil">
+    </figure>
+
+    <figure>
+        <figcaption>Bustan Ibadir Rahman</figcaption>
+        <img src="images/bustan.jpeg" class="profil">
+    </figure>
+
+</section>
+
+<footer>
+    <p><strong> by Farhan, Arafa, and Bustan 2026 &copy; </strong></p>
+
+   
+</footer>
+<script>
+(function () {
+    var d = document;
+    var q = function (s, c) { return (c || d).querySelector(s); };
+    var qa = function (s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); };
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    var bar = d.createElement("div");
+    bar.className = "scroll-bar";
+    d.body.appendChild(bar);
+
+    var glow = d.createElement("div");
+    glow.className = "cursor-glow";
+    d.body.appendChild(glow);
+
+    var top = d.createElement("button");
+    top.className = "to-top";
+    top.innerHTML = "&#8593;";
+    top.setAttribute("aria-label", "Kembali ke atas");
+    top.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    d.body.appendChild(top);
+
+    var links = qa("nav a");
+    var spy = links.map(function (a) {
+        return { a: a, el: q(a.getAttribute("href")) };
+    }).filter(function (x) { return x.el; });
+
+    function onScroll() {
+        var h = d.documentElement.scrollHeight - window.innerHeight;
+        var p = h > 0 ? window.scrollY / h : 0;
+        bar.style.transform = "scaleX(" + p + ")";
+        top.classList.toggle("show", window.scrollY > 500);
+        var mark = window.scrollY + window.innerHeight * 0.35;
+        var current = null;
+        spy.forEach(function (x) {
+            if (x.el.offsetTop <= mark) current = x;
+        });
+        links.forEach(function (a) { a.classList.remove("active"); });
+        if (current) current.a.classList.add("active");
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    var gx = 0, gy = 0, tx = 0, ty = 0;
+    window.addEventListener("mousemove", function (e) {
+        tx = e.clientX;
+        ty = e.clientY;
+    });
+    (function loop() {
+        gx += (tx - gx) * 0.12;
+        gy += (ty - gy) * 0.12;
+        glow.style.transform = "translate(" + gx + "px," + gy + "px)";
+        requestAnimationFrame(loop);
+    })();
+
+    var cv = d.createElement("canvas");
+    cv.className = "bg-canvas";
+    d.body.appendChild(cv);
+    var ctx = cv.getContext("2d");
+    var W = 0, H = 0, pts = [];
+    function size() {
+        W = cv.width = window.innerWidth;
+        H = cv.height = window.innerHeight;
+        var n = Math.min(70, Math.floor(W * H / 22000));
+        pts = [];
+        for (var i = 0; i < n; i++) {
+            pts.push({
+                x: Math.random() * W,
+                y: Math.random() * H,
+                vx: (Math.random() - 0.5) * 0.35,
+                vy: (Math.random() - 0.5) * 0.35,
+                r: Math.random() * 1.6 + 0.6
+            });
+        }
+    }
+    size();
+    window.addEventListener("resize", size);
+    function draw() {
+        ctx.clearRect(0, 0, W, H);
+        for (var i = 0; i < pts.length; i++) {
+            var p = pts[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0 || p.x > W) p.vx *= -1;
+            if (p.y < 0 || p.y > H) p.vy *= -1;
+            var dx = tx - p.x, dy = ty - p.y;
+            var dm = Math.sqrt(dx * dx + dy * dy);
+            if (dm < 140) {
+                p.x -= dx / dm * 0.8;
+                p.y -= dy / dm * 0.8;
+            }
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(196, 181, 253, 0.8)";
+            ctx.fill();
+            for (var j = i + 1; j < pts.length; j++) {
+                var q2 = pts[j];
+                var ax = p.x - q2.x, ay = p.y - q2.y;
+                var ad = ax * ax + ay * ay;
+                if (ad < 12000) {
+                    ctx.strokeStyle = "rgba(124, 92, 255," + (1 - ad / 12000) * 0.35 + ")";
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.moveTo(p.x, p.y);
+                    ctx.lineTo(q2.x, q2.y);
+                    ctx.stroke();
+                }
+            }
+        }
+        requestAnimationFrame(draw);
+    }
+    if (!reduce) draw();
+
+    var cards = qa(".mapel, .table-card, .kjokken, .pipas-card, .pipas-item, .kredit figure");
+    cards.forEach(function (c) {
+        c.classList.add("glow");
+        c.addEventListener("mousemove", function (e) {
+            var r = c.getBoundingClientRect();
+            var x = e.clientX - r.left, y = e.clientY - r.top;
+            c.style.setProperty("--mx", x + "px");
+            c.style.setProperty("--my", y + "px");
+            if (c.matches(".mapel, .pipas-item, .kredit figure")) {
+                c.style.setProperty("--ry", ((x / r.width) - 0.5) * 12 + "deg");
+                c.style.setProperty("--rx", (0.5 - (y / r.height)) * 12 + "deg");
+            }
+        });
+        c.addEventListener("mouseleave", function () {
+            c.style.setProperty("--rx", "0deg");
+            c.style.setProperty("--ry", "0deg");
+        });
+    });
+
+    if ("IntersectionObserver" in window && !reduce) {
+        var targets = qa(".mapel, .table-card, .kjokken, .pipas-card, .pipas-item, .kredit, .kredit figure, .daftar h2");
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+                if (en.isIntersecting) {
+                    var el = en.target;
+                    var delay = (qa(".reveal:not(.in)").indexOf(el) % 4) * 90;
+                    setTimeout(function () {
+                        el.classList.add("in");
+                        setTimeout(function () {
+                            el.classList.remove("reveal");
+                            el.classList.remove("in");
+                        }, 900);
+                    }, delay);
+                    io.unobserve(el);
+                }
+            });
+        }, { threshold: 0.12 });
+        targets.forEach(function (t) {
+            t.classList.add("reveal");
+            io.observe(t);
+        });
+    }
+
+    var karya = q("#karya");
+    if (karya) {
+        var items = qa(".mapel", karya);
+        var names = [];
+        items.forEach(function (m) {
+            var b = q(".badgepipas, .sejarah, .MTK", m);
+            if (b) {
+                m.setAttribute("data-m", b.textContent.trim());
+                if (names.indexOf(b.textContent.trim()) === -1) names.push(b.textContent.trim());
+            }
+        });
+        var box = d.createElement("div");
+        box.className = "filters";
+        ["Semua"].concat(names).forEach(function (n, i) {
+            var c = d.createElement("button");
+            c.type = "button";
+            c.className = "chip" + (i === 0 ? " on" : "");
+            c.textContent = n;
+            c.addEventListener("click", function () {
+                qa(".chip", box).forEach(function (x) { x.classList.remove("on"); });
+                c.classList.add("on");
+                items.forEach(function (m) {
+                    var show = i === 0 || m.getAttribute("data-m") === n;
+                    m.classList.toggle("hide", !show);
+                    if (show) {
+                        m.style.opacity = 0;
+                        requestAnimationFrame(function () {
+                            requestAnimationFrame(function () { m.style.opacity = ""; });
+                        });
+                    }
+                });
+            });
+            box.appendChild(c);
+        });
+        karya.parentNode.insertBefore(box, karya);
+    }
+
+    qa(".table-card tr").forEach(function (tr) {
+        if (tr.querySelector("td")) {
+            tr.addEventListener("click", function () {
+                tr.classList.toggle("picked");
+            });
+        }
+    });
+
+    qa(".btn-link, .didyblud, nav a, .chip").forEach(function (b) {
+        b.addEventListener("click", function (e) {
+            var r = b.getBoundingClientRect();
+            var s = Math.max(r.width, r.height) * 2;
+            var sp = d.createElement("span");
+            sp.className = "ripple";
+            sp.style.width = sp.style.height = s + "px";
+            sp.style.left = e.clientX - r.left - s / 2 + "px";
+            sp.style.top = e.clientY - r.top - s / 2 + "px";
+            if (getComputedStyle(b).position === "static") b.style.position = "relative";
+            b.style.overflow = "hidden";
+            b.appendChild(sp);
+            setTimeout(function () { sp.remove(); }, 700);
+        });
+    });
+
+    var lb = d.createElement("div");
+    lb.className = "lightbox";
+    var lbi = d.createElement("img");
+    lb.appendChild(lbi);
+    d.body.appendChild(lb);
+    function closeLb() { lb.classList.remove("open"); }
+    lb.addEventListener("click", closeLb);
+    d.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeLb();
+    });
+    qa(".kjokken img, .pipas-item img, .kredit figure img").forEach(function (im) {
+        im.addEventListener("click", function () {
+            lbi.src = im.src;
+            lb.classList.add("open");
+        });
+    });
+})();
+</script>
+</body>
+</html>
+
